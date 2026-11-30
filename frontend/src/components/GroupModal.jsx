@@ -1,23 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Users, Crown, Plus, UserPlus, AlertCircle } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import Modal from "./Modal";
 
-export default function GroupModal({ isOpen, onClose, course }) {
+function GroupModalBody({ course, onClose }) {
   const { groupsByCourseMap, usersById, createGroup, joinGroup } = useApp();
   const [activeTab, setActiveTab] = useState("create");
   const [groupName, setGroupName] = useState("");
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (isOpen) {
-      setGroupName("");
-      setError("");
-      setActiveTab("create");
-    }
-  }, [isOpen]);
-
-  if (!isOpen || !course) return null;
 
   const courseGroups = groupsByCourseMap.get(course.id) || [];
 
@@ -44,7 +34,7 @@ export default function GroupModal({ isOpen, onClose, course }) {
 
   return (
     <Modal
-      isOpen={isOpen}
+      isOpen
       onClose={onClose}
       title={`Course Groups — ${course.code}`}
       subtitle="Create a new group (you become leader) or join an existing team."
@@ -189,4 +179,10 @@ export default function GroupModal({ isOpen, onClose, course }) {
       )}
     </Modal>
   );
+}
+
+export default function GroupModal({ isOpen, onClose, course }) {
+  if (!isOpen || !course) return null;
+
+  return <GroupModalBody key={course.id} course={course} onClose={onClose} />;
 }

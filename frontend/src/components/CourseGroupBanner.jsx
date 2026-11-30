@@ -1,4 +1,4 @@
-import { Users, Crown, Plus, UserPlus } from "lucide-react";
+import { Users, Crown, UserPlus } from "lucide-react";
 
 export default function CourseGroupBanner({
   group,

@@ -1,22 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { AlertTriangle, CheckCircle2, ExternalLink, Users } from "lucide-react";
 import Modal from "./Modal";
 
-export default function TwoStepAcknowledgeModal({
-  isOpen,
-  assignment,
-  group,
-  onClose,
-  onConfirm,
-}) {
+function TwoStepAcknowledgeBody({ assignment, group, onClose, onConfirm }) {
   const [step, setStep] = useState(1);
-
-  useEffect(() => {
-    if (isOpen) setStep(1);
-  }, [isOpen, assignment?.id]);
-
-  if (!isOpen || !assignment) return null;
-
   const isGroup = assignment.submissionType === "Group";
 
   const handleFinalConfirm = () => {
@@ -26,7 +13,7 @@ export default function TwoStepAcknowledgeModal({
 
   return (
     <Modal
-      isOpen={isOpen}
+      isOpen
       onClose={onClose}
       maxWidth="max-w-md"
       title={step === 1 ? "Acknowledge Submission" : "Final Confirmation"}
@@ -35,9 +22,7 @@ export default function TwoStepAcknowledgeModal({
       {step === 1 ? (
         <div className="space-y-4">
           <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <p className="text-sm font-semibold text-white">
-              {assignment.title}
-            </p>
+            <p className="text-sm font-semibold text-white">{assignment.title}</p>
             {isGroup && group && (
               <p className="inline-flex items-center gap-1.5 text-xs text-sky-300 font-medium">
                 <Users className="w-3.5 h-3.5" />
@@ -116,5 +101,25 @@ export default function TwoStepAcknowledgeModal({
         </div>
       )}
     </Modal>
+  );
+}
+
+export default function TwoStepAcknowledgeModal({
+  isOpen,
+  assignment,
+  group,
+  onClose,
+  onConfirm,
+}) {
+  if (!isOpen || !assignment) return null;
+
+  return (
+    <TwoStepAcknowledgeBody
+      key={assignment.id}
+      assignment={assignment}
+      group={group}
+      onClose={onClose}
+      onConfirm={onConfirm}
+    />
   );
 }
